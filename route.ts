@@ -1,0 +1,3 @@
+import {NextResponse} from "next/server";import {requireUser,supabaseAdmin} from "@/lib/supabase-server";
+export const runtime="nodejs";
+export async function POST(req:Request){try{const u=await requireUser();const {invitationId,accept}=await req.json();const {data,error}=await supabaseAdmin().from("call_invitations").update({status:accept?"accepted":"declined"}).eq("id",invitationId).eq("callee_id",u.id).eq("status","pending").gt("expires_at",new Date().toISOString()).select("id,room_name").single();if(error||!data)return NextResponse.json({error:"Invitation expired or unavailable"},{status:404});return NextResponse.json(data)}catch{return NextResponse.json({error:"Login required"},{status:401})}}
