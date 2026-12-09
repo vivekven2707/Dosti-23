@@ -1,0 +1,3 @@
+import {supabaseServer} from "@/lib/supabase-server";
+export default async function Friends(){let rows:any[]=[];try{const {data}=await supabaseServer().from("profiles").select("id,display_name,bio").eq("is_visible",true).limit(50);rows=data||[]}catch{}
+return <main className="wrap"><h1>Friends</h1><div className="grid">{rows.map(p=><article className="card" key={p.id}><h3>{p.display_name}</h3><p className="muted">{p.bio||"मैत्रीसाठी उपलब्ध"}</p><a className="btn" href={"/chat/"+p.id}>Message</a>　<a className="btn secondary" href={"/call/"+p.id}>Video Call</a></article>)}</div>{!rows.length&&<p className="muted">अजून public profiles नाहीत. Login करून Profile तयार करा.</p>}</main>}
