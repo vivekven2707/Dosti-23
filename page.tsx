@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";import {supabaseBrowser} from "@/lib/supabase-browser";
+export default function Register(){const [name,N]=useState(""),[email,E]=useState(""),[password,P]=useState(""),[adult,A]=useState(false),[msg,M]=useState("");
+async function submit(){if(!adult){M("वय 18+ असल्याची पुष्टी आवश्यक आहे.");return}const s=supabaseBrowser();const {error}=await s.auth.signUp({email,password,options:{data:{display_name:name,adult_confirmed:true}}});M(error?.message||"नोंदणी सुरू झाली. Email confirmation पूर्ण करा.");}
+return <main className="wrap"><div className="card" style={{maxWidth:520}}><h1>नवीन खाते</h1><label>Display name</label><input value={name} onChange={e=>N(e.target.value)}/><label>Email</label><input value={email} onChange={e=>E(e.target.value)}/><label>Password (किमान 8 अक्षरे)</label><input type="password" value={password} onChange={e=>P(e.target.value)}/><p><input type="checkbox" checked={adult} onChange={e=>A(e.target.checked)} style={{width:"auto"}}/> मी 18 वर्षे किंवा त्याहून अधिक वयाचा/वयाची आहे.</p><button className="btn" onClick={submit}>Register</button><p>{msg}</p></div></main>}
