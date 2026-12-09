@@ -1,0 +1,2 @@
+"use client";import {useEffect,useState} from "react";
+export default function History(){const [rows,R]=useState<any[]>([]),[msg,M]=useState("");useEffect(()=>{fetch("/api/payment/history").then(r=>r.json()).then(d=>{R(d.transactions||[]);M(d.error||"")})},[]);return <main className="wrap"><div className="card"><h1>Token History</h1>{rows.map(x=><p key={x.id}>{new Date(x.created_at).toLocaleString()} · {x.transaction_type} · {x.amount} tokens</p>)}<p>{msg}</p></div></main>}
